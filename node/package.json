@@ -34,5 +34,12 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Thibaut-Fontaine/pq-lite.git"
+  },
+  "homepage": "https://github.com/Thibaut-Fontaine/pq-lite#readme",
+  "bugs": {
+    "url": "https://github.com/Thibaut-Fontaine/pq-lite/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

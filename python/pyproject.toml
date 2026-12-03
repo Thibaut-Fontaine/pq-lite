@@ -1,19 +1,38 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pq-lite"
 version = "0.1.0"
-description = "Ultra-lightweight FIPS 203/204 (ML-KEM, ML-DSA) facade over pyca/cryptography. No native code."
+description = "Lightweight post-quantum cryptography (ML-KEM, ML-DSA) for Python, over pyca/cryptography."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
-keywords = ["post-quantum", "pqc", "ml-kem", "ml-dsa", "fips-203", "fips-204"]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+  "post-quantum",
+  "post-quantum-cryptography",
+  "pqc",
+  "ml-kem",
+  "ml-dsa",
+  "fips-203",
+  "fips-204",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security :: Cryptography",
+]
 dependencies = ["cryptography>=48"]
 
 [project.urls]
 Homepage = "https://github.com/Thibaut-Fontaine/pq-lite"
+Repository = "https://github.com/Thibaut-Fontaine/pq-lite"
+Issues = "https://github.com/Thibaut-Fontaine/pq-lite/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
