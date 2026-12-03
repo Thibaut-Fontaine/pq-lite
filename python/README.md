@@ -1,6 +1,9 @@
 # pq-lite (Python)
 
-FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) in ~200 lines over
+**Lightweight post-quantum cryptography for Python.**
+
+ML-KEM (FIPS 203, post-quantum key encapsulation) and ML-DSA (FIPS 204,
+post-quantum signatures) in about 200 lines over
 [`cryptography`](https://cryptography.io). No native build.
 
 Requires **Python 3.9+** and **`cryptography >= 48`**.

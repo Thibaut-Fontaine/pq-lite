@@ -5,7 +5,7 @@ Owner: Thibaut Fontaine
 
 ## What this repo is
 
-Three thin libraries (Node, Python, Java) exposing the same 9 functions over the
+Three thin libraries (Node, Python, Java) exposing the same 7 functions over the
 post-quantum algorithms standardized in FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA).
 
 **There is no cryptography in this repository.** Every function delegates to the

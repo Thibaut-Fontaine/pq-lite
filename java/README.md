@@ -1,7 +1,10 @@
 # pq-lite (Java)
 
-FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) in ~200 lines over the JDK providers.
-No dependency, no Bouncy Castle.
+**Lightweight post-quantum cryptography for Java.**
+
+ML-KEM (FIPS 203, post-quantum key encapsulation) and ML-DSA (FIPS 204,
+post-quantum signatures) in about 200 lines over the JDK providers. No
+dependency, no Bouncy Castle.
 
 Requires **JDK 24+** (JEP 496 / JEP 497).
 

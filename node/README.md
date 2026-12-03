@@ -1,7 +1,10 @@
 # pq-lite (Node)
 
-FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) in ~200 lines over `node:crypto`.
-No dependencies, no native code.
+**Lightweight post-quantum cryptography for Node.js.**
+
+ML-KEM (FIPS 203, post-quantum key encapsulation) and ML-DSA (FIPS 204,
+post-quantum signatures) in about 200 lines over `node:crypto`. No dependencies,
+no native code.
 
 Requires **Node 24.7+** (bundled OpenSSL 3.5).
 

@@ -1,25 +1,33 @@
 # pq-lite
 
-Three tiny libraries — **Node, Python, Java** — exposing the NIST post-quantum
-standards through one identical API.
+**Lightweight post-quantum cryptography libraries for Node.js, Python and Java.**
 
-- **ML-KEM** (FIPS 203) — key encapsulation
-- **ML-DSA** (FIPS 204) — digital signatures
+Post-quantum cryptography is cryptography that survives quantum computers. The
+RSA, ECDH and ECDSA we use today will be broken by a sufficiently large quantum
+computer, and traffic recorded now can be decrypted later ("harvest now, decrypt
+later"). pq-lite gives you the two NIST standards that replace them:
 
-**No cryptography is implemented here.** Each package is a ~200-line façade over
-the platform's first-party engine:
+- **ML-KEM** (FIPS 203) — post-quantum key encapsulation, to agree on a shared secret
+- **ML-DSA** (FIPS 204) — post-quantum digital signatures, to prove authenticity
 
-| Package | Engine | Dependency |
-|---|---|---|
-| `node/` | OpenSSL 3.5 via `node:crypto` | none |
-| `python/` | `cryptography` (AWS-LC / OpenSSL 3.5) | one wheel |
-| `java/` | JDK providers (JEP 496 / 497) | none |
+Same API. Same behaviour. Three languages.
 
-No native build, no bindings, no vendored C, no FFI. That is the entire point.
+## Lightweight by construction
+
+There is no cryptography in this repository. Each library is about 200 lines
+that call the post-quantum engine already built into the platform:
+
+| Library | Post-quantum engine | Runtime | Dependency |
+|---|---|---|---|
+| `node/` | OpenSSL 3.5 inside `node:crypto` | Node 24.7+ | **none** |
+| `python/` | `cryptography` (AWS-LC / OpenSSL 3.5) | Python 3.9+ | one wheel |
+| `java/` | JDK providers (JEP 496 / JEP 497) | JDK 24+ | **none** |
+
+No native build. No bindings, no FFI, no vendored C. No services, no accounts.
 
 ## API
 
-Nine functions, identical everywhere:
+Seven functions, identical in all three libraries:
 
 ```
 info()
@@ -33,7 +41,7 @@ sig.sign(privateKey, message, context?)  -> signature
 sig.verify(publicKey, message, signature, context?) -> boolean
 ```
 
-Portable algorithms: `ML-KEM-768`, `ML-KEM-1024`, `ML-DSA-44`, `ML-DSA-65`,
+Post-quantum algorithms: `ML-KEM-768`, `ML-KEM-1024`, `ML-DSA-44`, `ML-DSA-65`,
 `ML-DSA-87`.
 
 ## Node
@@ -59,27 +67,27 @@ Requires **Python 3.9+** and **`cryptography >= 48`**.
 ```python
 import pq_lite
 
-kp = pq_lite.kem.keygen()
+kp = pq_lite.kem.keygen()                   # ML-KEM-768
 out = pq_lite.kem.encapsulate(kp["publicKey"])
 secret = pq_lite.kem.decapsulate(kp["privateKey"], out["ciphertext"])
 
-signer = pq_lite.sig.keygen()
+signer = pq_lite.sig.keygen()               # ML-DSA-65
 sig = pq_lite.sig.sign(signer["privateKey"], b"hello")
 pq_lite.sig.verify(signer["publicKey"], b"hello", sig)  # True
 ```
 
 ## Java
 
-Requires **JDK 24+**, no extra dependency.
+Requires **JDK 24+**. No extra dependency.
 
 ```java
 import io.github.thibautfontaine.pqlite.PqLite;
 
-var kp = PqLite.kemKeygen();
+var kp = PqLite.kemKeygen();                // ML-KEM-768
 var e = PqLite.kemEncapsulate(kp.publicKey());
 byte[] secret = PqLite.kemDecapsulate(kp.privateKey(), e.ciphertext());
 
-var signer = PqLite.sigKeygen();
+var signer = PqLite.sigKeygen();            // ML-DSA-65
 byte[] sig = PqLite.sigSign(signer.privateKey(), "hello".getBytes());
 PqLite.sigVerify(signer.publicKey(), "hello".getBytes(), sig); // true
 ```

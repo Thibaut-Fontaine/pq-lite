@@ -34,7 +34,7 @@ cannot be part of a portable API. Use the backend directly if you need it.
 
 ## 2. Functions
 
-Nine functions. No options objects, no builder, no configuration.
+Seven functions. No options objects, no builder, no configuration.
 
 ```
 info()                                   -> Info
