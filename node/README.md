@@ -8,8 +8,12 @@ no native code.
 
 Requires **Node 24.7+** (bundled OpenSSL 3.5).
 
+```bash
+npm install @tibfon/pq-lite
+```
+
 ```js
-const pq = require('pq-lite');
+const pq = require('@tibfon/pq-lite');
 
 const kp = pq.kem.keygen();                              // ML-KEM-768
 const { sharedSecret, ciphertext } = pq.kem.encapsulate(kp.publicKey);

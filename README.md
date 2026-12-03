@@ -48,8 +48,12 @@ Post-quantum algorithms: `ML-KEM-768`, `ML-KEM-1024`, `ML-DSA-44`, `ML-DSA-65`,
 
 Requires **Node 24.7+** (OpenSSL 3.5).
 
+```bash
+npm install @tibfon/pq-lite
+```
+
 ```js
-const pq = require('pq-lite');
+const pq = require('@tibfon/pq-lite');
 
 const kp = pq.kem.keygen();                 // ML-KEM-768
 const { sharedSecret, ciphertext } = pq.kem.encapsulate(kp.publicKey);

@@ -1,5 +1,5 @@
 {
-  "name": "pq-lite",
+  "name": "@tibfon/pq-lite",
   "version": "0.1.0",
   "description": "Ultra-lightweight FIPS 203/204 (ML-KEM, ML-DSA) façade over node:crypto. No native code, no dependencies.",
   "license": "MIT",
