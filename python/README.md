@@ -5,8 +5,10 @@ FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) in ~200 lines over
 
 Requires **Python 3.9+** and **`cryptography >= 48`**.
 
+Not yet on PyPI. Install from the repository:
+
 ```bash
-pip install pq-lite
+pip install ./python
 ```
 
 ```python

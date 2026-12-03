@@ -17,12 +17,11 @@ byte[] sig = PqLite.sigSign(signer.privateKey(), "hello".getBytes());
 PqLite.sigVerify(signer.publicKey(), "hello".getBytes(), sig); // true
 ```
 
-```xml
-<dependency>
-  <groupId>io.github.thibautfontaine</groupId>
-  <artifactId>pq-lite</artifactId>
-  <version>0.1.0</version>
-</dependency>
+Not yet on Maven Central. Build from source:
+
+```bash
+cd java && ./build.sh     # compile + run the test suite
+cd java && mvn package    # or produce target/pq-lite-0.1.0.jar
 ```
 
 Algorithms: `ML-KEM-768`, `ML-KEM-1024`, `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`.
