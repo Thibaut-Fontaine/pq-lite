@@ -1,0 +1,29 @@
+# pq-lite (Python)
+
+FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) in ~200 lines over
+[`cryptography`](https://cryptography.io). No native build.
+
+Requires **Python 3.9+** and **`cryptography >= 48`**.
+
+```bash
+pip install pq-lite
+```
+
+```python
+import pq_lite
+
+kp = pq_lite.kem.keygen()                       # ML-KEM-768
+out = pq_lite.kem.encapsulate(kp["publicKey"])
+pq_lite.kem.decapsulate(kp["privateKey"], out["ciphertext"])
+
+signer = pq_lite.sig.keygen()                   # ML-DSA-65
+sig = pq_lite.sig.sign(signer["privateKey"], b"hello")
+pq_lite.sig.verify(signer["publicKey"], b"hello", sig)  # True
+```
+
+Algorithms: `ML-KEM-768`, `ML-KEM-1024`, `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`.
+
+Keys are DER (`spki` / `pkcs8`); ciphertexts, signatures and shared secrets are
+raw FIPS bytes. See the [spec](../SPEC.md).
+
+MIT

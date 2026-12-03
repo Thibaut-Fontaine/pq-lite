@@ -1,0 +1,36 @@
+# pq-lite (Java)
+
+FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) in ~200 lines over the JDK providers.
+No dependency, no Bouncy Castle.
+
+Requires **JDK 24+** (JEP 496 / JEP 497).
+
+```java
+import io.github.thibautfontaine.pqlite.PqLite;
+
+var kp = PqLite.kemKeygen();                       // ML-KEM-768
+var e = PqLite.kemEncapsulate(kp.publicKey());
+PqLite.kemDecapsulate(kp.privateKey(), e.ciphertext());
+
+var signer = PqLite.sigKeygen();                   // ML-DSA-65
+byte[] sig = PqLite.sigSign(signer.privateKey(), "hello".getBytes());
+PqLite.sigVerify(signer.publicKey(), "hello".getBytes(), sig); // true
+```
+
+```xml
+<dependency>
+  <groupId>io.github.thibautfontaine</groupId>
+  <artifactId>pq-lite</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
+Algorithms: `ML-KEM-768`, `ML-KEM-1024`, `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`.
+
+Keys are DER (`spki` / `pkcs8`); ciphertexts, signatures and shared secrets are
+raw FIPS bytes. See the [spec](../SPEC.md).
+
+**Context strings** are not supported by the JDK provider (JEP 497 non-goal);
+passing a non-empty context throws `UnsupportedOperationException`.
+
+MIT
