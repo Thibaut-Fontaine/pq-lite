@@ -1,6 +1,8 @@
-# pq-lite (Python)
+# pq-lite-python
 
 **Lightweight post-quantum cryptography for Python.**
+
+Distribution name `pq-lite-python`, import name `pq_lite`.
 
 ML-KEM (FIPS 203, post-quantum key encapsulation) and ML-DSA (FIPS 204,
 post-quantum signatures) in about 200 lines over
@@ -8,10 +10,8 @@ post-quantum signatures) in about 200 lines over
 
 Requires **Python 3.9+** and **`cryptography >= 48`**.
 
-Not yet on PyPI. Install from the repository:
-
 ```bash
-pip install ./python
+pip install pq-lite-python
 ```
 
 ```python
@@ -29,6 +29,6 @@ pq_lite.sig.verify(signer["publicKey"], b"hello", sig)  # True
 Algorithms: `ML-KEM-768`, `ML-KEM-1024`, `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`.
 
 Keys are DER (`spki` / `pkcs8`); ciphertexts, signatures and shared secrets are
-raw FIPS bytes. See the [spec](../SPEC.md).
+raw FIPS bytes. See the [spec](https://github.com/Thibaut-Fontaine/pq-lite/blob/main/SPEC.md).
 
 MIT

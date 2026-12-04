@@ -133,5 +133,7 @@ JDK provider.
 ## 7. Versioning
 
 `0.x` — the API and formats may change. The version reported by `info()` is the
-package version. Format changes require a major bump and a new `vectors/`
+package version. The three distributions are `@tibfon/pq-lite-node`,
+`pq-lite-python` (import `pq_lite`) and `io.github.thibautfontaine:pq-lite-java`,
+all at `0.1.0`. Format changes require a major bump and a new `vectors/`
 directory (`v1`, `v2`, ...).

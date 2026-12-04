@@ -10,7 +10,17 @@ later"). pq-lite gives you the two NIST standards that replace them:
 - **ML-KEM** (FIPS 203) — post-quantum key encapsulation, to agree on a shared secret
 - **ML-DSA** (FIPS 204) — post-quantum digital signatures, to prove authenticity
 
-Same API. Same behaviour. Three languages.
+Same API. Same behaviour. Three separate libraries, one per language:
+
+| Language | Package | Install |
+|---|---|---|
+| Node.js | `@tibfon/pq-lite-node` | `npm install @tibfon/pq-lite-node` |
+| Python | `pq-lite-python` (import `pq_lite`) | `pip install pq-lite-python` |
+| Java | `io.github.thibautfontaine:pq-lite-java` | Maven dependency (below) |
+
+Each language is its own package, versioned together at `0.1.0`. The Python and
+Java packages are not yet on PyPI or Maven Central; build them from this
+repository until they are.
 
 ## Lightweight by construction
 
@@ -44,16 +54,16 @@ sig.verify(publicKey, message, signature, context?) -> boolean
 Post-quantum algorithms: `ML-KEM-768`, `ML-KEM-1024`, `ML-DSA-44`, `ML-DSA-65`,
 `ML-DSA-87`.
 
-## Node
+## Node — `@tibfon/pq-lite-node`
 
 Requires **Node 24.7+** (OpenSSL 3.5).
 
 ```bash
-npm install @tibfon/pq-lite
+npm install @tibfon/pq-lite-node
 ```
 
 ```js
-const pq = require('@tibfon/pq-lite');
+const pq = require('@tibfon/pq-lite-node');
 
 const kp = pq.kem.keygen();                 // ML-KEM-768
 const { sharedSecret, ciphertext } = pq.kem.encapsulate(kp.publicKey);
@@ -64,9 +74,14 @@ const sig = pq.sig.sign(signer.privateKey, Buffer.from('hello'));
 pq.sig.verify(signer.publicKey, Buffer.from('hello'), sig); // true
 ```
 
-## Python
+## Python — `pq-lite-python`
 
-Requires **Python 3.9+** and **`cryptography >= 48`**.
+Requires **Python 3.9+** and **`cryptography >= 48`**. The distribution is
+`pq-lite-python`; the import name is still `pq_lite`.
+
+```bash
+pip install pq-lite-python
+```
 
 ```python
 import pq_lite
@@ -80,9 +95,18 @@ sig = pq_lite.sig.sign(signer["privateKey"], b"hello")
 pq_lite.sig.verify(signer["publicKey"], b"hello", sig)  # True
 ```
 
-## Java
+## Java — `io.github.thibautfontaine:pq-lite-java`
 
-Requires **JDK 24+**. No extra dependency.
+Requires **JDK 24+**. No extra dependency. The Java package stays
+`io.github.thibautfontaine.pqlite`.
+
+```xml
+<dependency>
+  <groupId>io.github.thibautfontaine</groupId>
+  <artifactId>pq-lite-java</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
 
 ```java
 import io.github.thibautfontaine.pqlite.PqLite;

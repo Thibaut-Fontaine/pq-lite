@@ -1,7 +1,11 @@
 # TODO — publishing pq-lite
 
-State as of **2026-12-04**. Code, tests and metadata are done. npm is live;
-PyPI and Maven Central are still blocked on tokens/credentials and keys.
+State as of **2026-12-04**. Code, tests and metadata are done. The packages are
+now per language: `@tibfon/pq-lite-node`, `pq-lite-python` and
+`io.github.thibautfontaine:pq-lite-java`, all at `0.1.0`. The old npm name
+`@tibfon/pq-lite@0.1.0` is live and will be deprecated in favour of
+`@tibfon/pq-lite-node`. PyPI and Maven Central are still blocked on
+tokens/credentials and keys.
 
 ## Done
 
@@ -13,18 +17,29 @@ PyPI and Maven Central are still blocked on tokens/credentials and keys.
       similar to `sqlite`)
 - [x] npm **published and verified**: `@tibfon/pq-lite@0.1.0` resolves on the
       public registry, 5 files, install smoke-tested
+- [x] npm package renamed to `@tibfon/pq-lite-node` so each language is a
+      clearly distinct library
 - [x] GitHub Release `v0.1.0` created with the wheel, sdist and three jars
       attached
 
 ---
 
-## 1. npm — `@tibfon/pq-lite` — PUBLISHED
+## 1. npm — `@tibfon/pq-lite-node` — READY TO PUBLISH
 
-- [x] `@tibfon/pq-lite@0.1.0` resolves on the public registry
-      (`npm view @tibfon/pq-lite version` → `0.1.0`).
-- [x] Registry tarball verified: 5 files, including `LICENSE`, `index.js`,
+The previous name `@tibfon/pq-lite@0.1.0` is already on the registry. It stays
+there for now and **must be deprecated in favour of `@tibfon/pq-lite-node`**
+once the new name is published:
+
+```
+npm deprecate @tibfon/pq-lite@0.1.0 "Renamed to @tibfon/pq-lite-node"
+```
+
+- [ ] Publish `@tibfon/pq-lite-node@0.1.0`.
+- [ ] Verify it resolves: `npm view @tibfon/pq-lite-node version` → `0.1.0`.
+- [ ] Confirm the tarball contents: 5 files, including `LICENSE`, `index.js`,
       `index.d.ts`.
-- [x] Install smoke-tested: `npm install @tibfon/pq-lite`.
+- [ ] Install smoke-test: `npm install @tibfon/pq-lite-node`.
+- [ ] Deprecate `@tibfon/pq-lite@0.1.0` with the message above.
 - [ ] Optional: provenance (`npm publish --provenance`) once there is CI.
 
 **Auth notes:** published as `tibfon` with a granular token carrying
@@ -32,33 +47,34 @@ PyPI and Maven Central are still blocked on tokens/credentials and keys.
 
 ---
 
-## 2. PyPI — `pq-lite` — BLOCKED (no token)
+## 2. PyPI — `pq-lite-python` — BLOCKED (no token)
 
 Blocked: no PyPI API token on this machine (`~/.pypirc` absent). The wheel and
-sdist are already built and `twine check` passes.
+sdist are already built and `twine check` passes. The import name stays
+`pq_lite`.
 
 - [ ] Create an API token at https://pypi.org/manage/account/token/ (2FA on).
 - [ ] Rehearse on TestPyPI:
       ```
-      .venv/bin/twine upload --repository testpypi dist/pq_lite-0.1.0*
+      .venv/bin/twine upload --repository testpypi dist/pq_lite_python-0.1.0*
       ```
 - [ ] Publish:
       ```
-      .venv/bin/twine upload dist/pq_lite-0.1.0*
+      .venv/bin/twine upload dist/pq_lite_python-0.1.0*
       ```
 - [ ] Verify in a clean venv:
       ```
-      python3 -m venv /tmp/v && /tmp/v/bin/pip install pq-lite
+      python3 -m venv /tmp/v && /tmp/v/bin/pip install pq-lite-python
       /tmp/v/bin/python -c "import pq_lite; print(pq_lite.info())"
       ```
 - [ ] Optional: Trusted Publishing (OIDC) instead of tokens, needs a workflow.
 
-**Artefacts ready in `dist/`:** `pq_lite-0.1.0-py3-none-any.whl` (4.2 kB),
-`pq_lite-0.1.0.tar.gz` (4.9 kB). Version `0.1.0` is still unused.
+**Artefacts:** `pq_lite_python-0.1.0-py3-none-any.whl` and
+`pq_lite_python-0.1.0.tar.gz`, built with `.venv/bin/python -m build python/`.
 
 ---
 
-## 3. Maven Central — `io.github.thibautfontaine:pq-lite` — BLOCKED (Sonatype credentials + signing key)
+## 3. Maven Central — `io.github.thibautfontaine:pq-lite-java` — BLOCKED (Sonatype credentials + signing key)
 
 Blocked on two things: no Sonatype Central account/credentials, and no usable
 GPG signing key (only an old 2048-bit key `lucky` exists). Build tooling is
@@ -80,10 +96,11 @@ sources and javadoc.
       cd java && mvn deploy
       ```
 - [ ] Release the staged bundle manually in the Central Portal UI.
-- [ ] Verify: `https://repo1.maven.org/maven2/io/github/thibautfontaine/pq-lite/`
+- [ ] Verify: `https://repo1.maven.org/maven2/io/github/thibautfontaine/pq-lite-java/`
 
-**Not produced yet:** a signed jar. `mvn package` produces the jar + sources +
-javadoc; the `.asc` signatures need the new GPG key.
+**Not produced yet:** a signed jar. `mvn package` produces
+`target/pq-lite-java-0.1.0.jar` + sources + javadoc; the `.asc` signatures need
+the new GPG key.
 
 ---
 

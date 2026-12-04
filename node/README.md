@@ -1,4 +1,4 @@
-# pq-lite (Node)
+# @tibfon/pq-lite-node
 
 **Lightweight post-quantum cryptography for Node.js.**
 
@@ -9,11 +9,11 @@ no native code.
 Requires **Node 24.7+** (bundled OpenSSL 3.5).
 
 ```bash
-npm install @tibfon/pq-lite
+npm install @tibfon/pq-lite-node
 ```
 
 ```js
-const pq = require('@tibfon/pq-lite');
+const pq = require('@tibfon/pq-lite-node');
 
 const kp = pq.kem.keygen();                              // ML-KEM-768
 const { sharedSecret, ciphertext } = pq.kem.encapsulate(kp.publicKey);

@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pq-lite"
+name = "pq-lite-python"
 version = "0.1.0"
 description = "Lightweight post-quantum cryptography (ML-KEM, ML-DSA) for Python, over pyca/cryptography."
 readme = "README.md"

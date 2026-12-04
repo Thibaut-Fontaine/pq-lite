@@ -1,6 +1,8 @@
-# pq-lite (Java)
+# pq-lite-java
 
 **Lightweight post-quantum cryptography for Java.**
+
+Maven coordinates: `io.github.thibautfontaine:pq-lite-java`.
 
 ML-KEM (FIPS 203, post-quantum key encapsulation) and ML-DSA (FIPS 204,
 post-quantum signatures) in about 200 lines over the JDK providers. No
@@ -24,7 +26,7 @@ Not yet on Maven Central. Build from source:
 
 ```bash
 cd java && ./build.sh     # compile + run the test suite
-cd java && mvn package    # or produce target/pq-lite-0.1.0.jar
+cd java && mvn package    # or produce target/pq-lite-java-0.1.0.jar
 ```
 
 Algorithms: `ML-KEM-768`, `ML-KEM-1024`, `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`.

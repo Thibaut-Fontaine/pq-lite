@@ -30,9 +30,9 @@ NTT, SHAKE, or a random generator here, stop — it is out of scope.
 
 ```
 SPEC.md                     normative contract
-node/                       Node >= 24.7
-python/                     Python >= 3.9, cryptography >= 48
-java/                       JDK >= 24
+node/                       Node >= 24.7, npm package @tibfon/pq-lite-node
+python/                     Python >= 3.9, cryptography >= 48, dist pq-lite-python (import pq_lite)
+java/                       JDK >= 24, io.github.thibautfontaine:pq-lite-java
 vectors/                    cross-language fixtures (generated)
 tools/gen-vectors.mjs       regenerates vectors/ from the Node implementation
 tools/interop.mjs           live Node <-> Python <-> Java exchange test
