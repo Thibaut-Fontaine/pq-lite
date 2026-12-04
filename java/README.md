@@ -32,7 +32,7 @@ cd java && mvn package    # or produce target/pq-lite-java-0.1.0.jar
 Algorithms: `ML-KEM-768`, `ML-KEM-1024`, `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`.
 
 Keys are DER (`spki` / `pkcs8`); ciphertexts, signatures and shared secrets are
-raw FIPS bytes. See the [spec](../SPEC.md).
+raw FIPS bytes. See the [spec](../SPEC.md) and the [Java guide](https://github.com/Thibaut-Fontaine/pq-lite/blob/main/docs/java.md).
 
 **Context strings** are not supported by the JDK provider (JEP 497 non-goal);
 passing a non-empty context throws `UnsupportedOperationException`.

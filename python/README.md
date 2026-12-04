@@ -29,6 +29,6 @@ pq_lite.sig.verify(signer["publicKey"], b"hello", sig)  # True
 Algorithms: `ML-KEM-768`, `ML-KEM-1024`, `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`.
 
 Keys are DER (`spki` / `pkcs8`); ciphertexts, signatures and shared secrets are
-raw FIPS bytes. See the [spec](https://github.com/Thibaut-Fontaine/pq-lite/blob/main/SPEC.md).
+raw FIPS bytes. See the [spec](https://github.com/Thibaut-Fontaine/pq-lite/blob/main/SPEC.md) and the [Python guide](https://github.com/Thibaut-Fontaine/pq-lite/blob/main/docs/python.md).
 
 MIT

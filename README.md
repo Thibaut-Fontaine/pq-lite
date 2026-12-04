@@ -18,9 +18,15 @@ Same API. Same behaviour. Three separate libraries, one per language:
 | Python | `pq-lite-python` (import `pq_lite`) | `pip install pq-lite-python` |
 | Java | `io.github.thibautfontaine:pq-lite-java` | Maven dependency (below) |
 
-Each language is its own package, versioned together at `0.1.0`. The Python and
-Java packages are not yet on PyPI or Maven Central; build them from this
-repository until they are.
+## Documentation
+
+- [Node.js guide](docs/node.md) — install, quick start, API and formats for `@tibfon/pq-lite-node`.
+- [Python guide](docs/python.md) — install, quick start, API and formats for `pq-lite-python`.
+- [Java guide](docs/java.md) — install, quick start, API and formats for `pq-lite-java`.
+
+Each language is its own package, versioned together at `0.1.0`. Python is
+published on PyPI (`pip install pq-lite-python`); Java is not yet on Maven
+Central — use the release jars or build from source.
 
 ## Lightweight by construction
 

@@ -2,10 +2,9 @@
 
 State as of **2026-12-04**. Code, tests and metadata are done. The packages are
 now per language: `@tibfon/pq-lite-node`, `pq-lite-python` and
-`io.github.thibautfontaine:pq-lite-java`, all at `0.1.0`. The old npm name
-`@tibfon/pq-lite@0.1.0` is live and will be deprecated in favour of
-`@tibfon/pq-lite-node`. PyPI and Maven Central are still blocked on
-tokens/credentials and keys.
+`io.github.thibautfontaine:pq-lite-java`, all at `0.1.0`. npm and PyPI are
+published. Maven Central is blocked on Sonatype credentials and a usable signing
+key; GitHub Packages is blocked (no `write:packages`).
 
 ## Done
 
@@ -19,27 +18,34 @@ tokens/credentials and keys.
       public registry, 5 files, install smoke-tested
 - [x] npm package renamed to `@tibfon/pq-lite-node` so each language is a
       clearly distinct library
-- [x] GitHub Release `v0.1.0` created with the wheel, sdist and three jars
-      attached
+- [x] npm **published and verified**: `@tibfon/pq-lite-node@0.1.0` is live
+      (5 files, install smoke-tested); `@tibfon/pq-lite@0.1.0` is deprecated
+      with "Renamed to @tibfon/pq-lite-node"
+- [x] PyPI **published and verified**: `pq-lite-python==0.1.0`, uploaded
+      2026-12-04; see §2
+- [x] Three per-language GitHub Releases (`node-v0.1.0`, `python-v0.1.0`,
+      `java-v0.1.0`) with the wheel, sdist and jars attached; the combined
+      `v0.1.0` release and tag were removed
+- [x] Per-language documentation: `docs/node.md`, `docs/python.md`,
+      `docs/java.md`
 
 ---
 
-## 1. npm — `@tibfon/pq-lite-node` — READY TO PUBLISH
+## 1. npm — `@tibfon/pq-lite-node` — PUBLISHED
 
-The previous name `@tibfon/pq-lite@0.1.0` is already on the registry. It stays
-there for now and **must be deprecated in favour of `@tibfon/pq-lite-node`**
-once the new name is published:
+`@tibfon/pq-lite-node@0.1.0` is live on the public registry. The previous name
+`@tibfon/pq-lite@0.1.0` is deprecated in favour of it:
 
 ```
 npm deprecate @tibfon/pq-lite@0.1.0 "Renamed to @tibfon/pq-lite-node"
 ```
 
-- [ ] Publish `@tibfon/pq-lite-node@0.1.0`.
-- [ ] Verify it resolves: `npm view @tibfon/pq-lite-node version` → `0.1.0`.
-- [ ] Confirm the tarball contents: 5 files, including `LICENSE`, `index.js`,
+- [x] Publish `@tibfon/pq-lite-node@0.1.0`.
+- [x] Verify it resolves: `npm view @tibfon/pq-lite-node version` → `0.1.0`.
+- [x] Confirm the tarball contents: 5 files, including `LICENSE`, `index.js`,
       `index.d.ts`.
-- [ ] Install smoke-test: `npm install @tibfon/pq-lite-node`.
-- [ ] Deprecate `@tibfon/pq-lite@0.1.0` with the message above.
+- [x] Install smoke-test: `npm install @tibfon/pq-lite-node`.
+- [x] Deprecate `@tibfon/pq-lite@0.1.0` with the message above.
 - [ ] Optional: provenance (`npm publish --provenance`) once there is CI.
 
 **Auth notes:** published as `tibfon` with a granular token carrying
@@ -47,30 +53,22 @@ npm deprecate @tibfon/pq-lite@0.1.0 "Renamed to @tibfon/pq-lite-node"
 
 ---
 
-## 2. PyPI — `pq-lite-python` — BLOCKED (no token)
+## 2. PyPI — `pq-lite-python` — PUBLISHED
 
-Blocked: no PyPI API token on this machine (`~/.pypirc` absent). The wheel and
-sdist are already built and `twine check` passes. The import name stays
+Distribution `pq-lite-python==0.1.0`, uploaded 2026-12-04. The import name stays
 `pq_lite`.
 
-- [ ] Create an API token at https://pypi.org/manage/account/token/ (2FA on).
-- [ ] Rehearse on TestPyPI:
-      ```
-      .venv/bin/twine upload --repository testpypi dist/pq_lite_python-0.1.0*
-      ```
-- [ ] Publish:
-      ```
-      .venv/bin/twine upload dist/pq_lite_python-0.1.0*
-      ```
-- [ ] Verify in a clean venv:
-      ```
-      python3 -m venv /tmp/v && /tmp/v/bin/pip install pq-lite-python
-      /tmp/v/bin/python -c "import pq_lite; print(pq_lite.info())"
-      ```
+- [x] Wheel 4254 B, sdist 4959 B; both `twine check` PASSED.
+- [x] `https://pypi.org/pypi/pq-lite-python/json` returns 200.
+- [x] Verified with `pip install pq-lite-python==0.1.0` in a clean venv:
+      ML-KEM-768 roundtrip and ML-DSA-65 sign/verify OK.
 - [ ] Optional: Trusted Publishing (OIDC) instead of tokens, needs a workflow.
 
-**Artefacts:** `pq_lite_python-0.1.0-py3-none-any.whl` and
-`pq_lite_python-0.1.0.tar.gz`, built with `.venv/bin/python -m build python/`.
+**Artefacts:** `pq_lite_python-0.1.0-py3-none-any.whl` (4254 B) and
+`pq_lite_python-0.1.0.tar.gz` (4959 B), built with
+`.venv/bin/python -m build python/`.
+
+**Token:** stored in `.env` (gitignored, mode 600). Never commit it.
 
 ---
 
@@ -107,8 +105,7 @@ the new GPG key.
 ## 4. After the registries land
 
 - [ ] Add install badges / registry links to `README.md`.
-- [ ] Update package READMEs: the Python and Java packages still say "not yet
-      published" (npm is now live).
+- [x] Package READMEs link to the per-language guides in `docs/`.
 - [ ] Optional CI: run the three test suites + `tools/interop.mjs`.
 - [ ] Remember: no registry reuses a version number. Always bump.
 
