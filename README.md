@@ -16,7 +16,7 @@ Same API. Same behaviour. Three separate libraries, one per language:
 |---|---|---|
 | Node.js | `@tibfon/pq-lite-node` | `npm install @tibfon/pq-lite-node` |
 | Python | `pq-lite-python` (import `pq_lite`) | `pip install pq-lite-python` |
-| Java | `io.github.thibautfontaine:pq-lite-java` | Maven dependency (below) |
+| Java | `io.github.thibautfontaine:pq-lite-java` | build from source (below) |
 
 ## Documentation
 
@@ -105,6 +105,10 @@ pq_lite.sig.verify(signer["publicKey"], b"hello", sig)  # True
 
 Requires **JDK 24+**. No extra dependency. The Java package stays
 `io.github.thibautfontaine.pqlite`.
+
+`pq-lite-java` is not yet on Maven Central; until it is, build it from source
+with `mvn package` or use the jars attached to the
+[`java-v0.1.0` release](https://github.com/Thibaut-Fontaine/pq-lite/releases/tag/java-v0.1.0).
 
 ```xml
 <dependency>

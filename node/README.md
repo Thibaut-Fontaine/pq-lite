@@ -27,6 +27,6 @@ pq.sig.verify(signer.publicKey, Buffer.from('hello'), sig); // true
 Algorithms: `ML-KEM-768`, `ML-KEM-1024`, `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`.
 
 Keys are DER (`spki` / `pkcs8`); ciphertexts, signatures and shared secrets are
-raw FIPS bytes. See the [spec](../SPEC.md) and the [Node guide](https://github.com/Thibaut-Fontaine/pq-lite/blob/main/docs/node.md).
+raw FIPS bytes. See the [spec](https://github.com/Thibaut-Fontaine/pq-lite/blob/main/SPEC.md) and the [Node guide](https://github.com/Thibaut-Fontaine/pq-lite/blob/main/docs/node.md).
 
 MIT
