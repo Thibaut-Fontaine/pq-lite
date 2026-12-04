@@ -1,7 +1,7 @@
 # TODO — publishing pq-lite
 
-State as of **2026-12-03**. Code, tests and metadata are done; what remains is
-registry work that needs accounts, tokens or keys.
+State as of **2026-12-04**. Code, tests and metadata are done. npm is live;
+PyPI and Maven Central are still blocked on tokens/credentials and keys.
 
 ## Done
 
@@ -11,44 +11,40 @@ registry work that needs accounts, tokens or keys.
 - [x] Artifacts built and validated: `twine check` PASSED, jars compiled (JDK 25)
 - [x] npm name moved to `@tibfon/pq-lite` (bare `pq-lite` rejected as too
       similar to `sqlite`)
-- [x] `npm publish --access public` accepted with HTTP **202** (queued)
+- [x] npm **published and verified**: `@tibfon/pq-lite@0.1.0` resolves on the
+      public registry, 5 files, install smoke-tested
+- [x] GitHub Release `v0.1.0` created with the wheel, sdist and three jars
+      attached
 
 ---
 
-## 1. npm — `@tibfon/pq-lite`
+## 1. npm — `@tibfon/pq-lite` — PUBLISHED
 
-- [ ] **Verify it resolves.** Last check: `404` ~5 min after the 202.
-      ```
-      npm view @tibfon/pq-lite version
-      curl -s -o /dev/null -w '%{http_code}\n' https://registry.npmjs.org/@tibfon%2fpq-lite
-      ```
-- [ ] If still 404 after 24 h, retry once:
-      ```
-      cd node && npm publish --access public
-      ```
-- [ ] If it stays 404, open a support ticket at npmjs.com (202 accepted but
-      never materialised) — include the publish log
-      `~/.npm/_logs/2026-12-03T17_35_19_133Z-debug-0.log`.
-- [ ] Confirm the registry tarball contains `LICENSE`, `index.js`, `index.d.ts`.
+- [x] `@tibfon/pq-lite@0.1.0` resolves on the public registry
+      (`npm view @tibfon/pq-lite version` → `0.1.0`).
+- [x] Registry tarball verified: 5 files, including `LICENSE`, `index.js`,
+      `index.d.ts`.
+- [x] Install smoke-tested: `npm install @tibfon/pq-lite`.
 - [ ] Optional: provenance (`npm publish --provenance`) once there is CI.
 
-**Auth notes:** logged in as `tibfon`; publishing requires a granular token with
+**Auth notes:** published as `tibfon` with a granular token carrying
 **Bypass 2FA** (a plain session token fails with E403).
 
 ---
 
-## 2. PyPI — `pq-lite`
+## 2. PyPI — `pq-lite` — BLOCKED (no token)
 
-Not attempted yet: no token on this machine (`~/.pypirc` absent).
+Blocked: no PyPI API token on this machine (`~/.pypirc` absent). The wheel and
+sdist are already built and `twine check` passes.
 
 - [ ] Create an API token at https://pypi.org/manage/account/token/ (2FA on).
 - [ ] Rehearse on TestPyPI:
       ```
-      .venv/bin/twine upload --repository testpypi dist/*
+      .venv/bin/twine upload --repository testpypi dist/pq_lite-0.1.0*
       ```
 - [ ] Publish:
       ```
-      .venv/bin/twine upload dist/*
+      .venv/bin/twine upload dist/pq_lite-0.1.0*
       ```
 - [ ] Verify in a clean venv:
       ```
@@ -57,19 +53,21 @@ Not attempted yet: no token on this machine (`~/.pypirc` absent).
       ```
 - [ ] Optional: Trusted Publishing (OIDC) instead of tokens, needs a workflow.
 
-**Artefacts ready in `dist/`:** `pq_lite-0.1.0-py3-none-any.whl` (4.1 kB),
+**Artefacts ready in `dist/`:** `pq_lite-0.1.0-py3-none-any.whl` (4.2 kB),
 `pq_lite-0.1.0.tar.gz` (4.9 kB). Version `0.1.0` is still unused.
 
 ---
 
-## 3. Maven Central — `io.github.thibautfontaine:pq-lite`
+## 3. Maven Central — `io.github.thibautfontaine:pq-lite` — BLOCKED (Sonatype credentials + signing key)
 
-Blocked on three things: no Sonatype account, no Maven, no suitable GPG key
-(only an old 2048-bit key `lucky` exists).
+Blocked on two things: no Sonatype Central account/credentials, and no usable
+GPG signing key (only an old 2048-bit key `lucky` exists). Build tooling is
+available locally — Maven at `~/.local/apache-maven` and JDK 25 at
+`~/.local/jdk25` — and `mvn -B -DskipTests package` already produces the jar,
+sources and javadoc.
 
 - [ ] Register at https://central.sonatype.com (GitHub login).
 - [ ] Verify namespace `io.github.thibautfontaine` via the GitHub account.
-- [ ] Install Maven (`sudo apt install maven` — system package, needs approval).
 - [ ] Create a dedicated GPG key, publish it to keyservers:
       ```
       gpg --quick-generate-key "Thibaut Fontaine <…>" rsa4096 sign 0
@@ -84,16 +82,16 @@ Blocked on three things: no Sonatype account, no Maven, no suitable GPG key
 - [ ] Release the staged bundle manually in the Central Portal UI.
 - [ ] Verify: `https://repo1.maven.org/maven2/io/github/thibautfontaine/pq-lite/`
 
-**Not produced yet:** a signed jar. `./build.sh` compiles classes; `mvn package`
-is what produces the shaded-free jar + sources + javadoc + `.asc`.
+**Not produced yet:** a signed jar. `mvn package` produces the jar + sources +
+javadoc; the `.asc` signatures need the new GPG key.
 
 ---
 
 ## 4. After the registries land
 
-- [ ] Tag `v0.1.0` and create a GitHub release.
 - [ ] Add install badges / registry links to `README.md`.
-- [ ] Update package READMEs: they currently say "not yet on npm/PyPI/Maven".
+- [ ] Update package READMEs: the Python and Java packages still say "not yet
+      published" (npm is now live).
 - [ ] Optional CI: run the three test suites + `tools/interop.mjs`.
 - [ ] Remember: no registry reuses a version number. Always bump.
 
